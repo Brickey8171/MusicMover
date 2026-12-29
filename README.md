@@ -1,3 +1,5 @@
+![Music Mover: copy one Spotify account to another](docs/banner.png)
+
 # Music Mover
 
 Copy your liked songs and playlists from one Spotify account to another, right in your browser.
