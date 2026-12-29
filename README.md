@@ -35,7 +35,7 @@ Spotify also limits how many requests an app can make. If you hit that limit, wa
 
 ## Hosting your own copy
 
-Everything is in `index.html`, with nothing to build. Put it on any https address. The setup shows the right Redirect URI for wherever you host it.
+The whole page is `index.html`, with nothing to build. The home screen icon also needs `manifest.webmanifest` and the `icons` folder. Put it on any https address. The setup shows the right Redirect URI for wherever you host it.
 
 ## Licence and credits
 
