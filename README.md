@@ -18,9 +18,9 @@ Copy your liked songs and playlists from one Spotify account to another, right i
 
 Spotify wants everyone to use their own free app. The page walks you through it in about 5 minutes:
 
-1. Open the [Spotify developer dashboard](https://developer.spotify.com/dashboard) with an account that has Premium.
+1. Open the [Spotify developer dashboard](https://developer.spotify.com/dashboard) with any account that has Premium: the old one, the new one or someone else's.
 2. Create an app with the Redirect URI `https://brickey8171.github.io/MusicMover/`. Press Add next to it before saving.
-3. Under User Management, add the name and email of your other Spotify account.
+3. Under User Management, add the name and email of your other Spotify account. If the app belongs to a third account, add both of yours.
 4. Copy the Client ID and paste it into the page.
 
 The page never needs the client secret. Don't share yours.
