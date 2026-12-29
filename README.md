@@ -14,16 +14,16 @@ Copy your liked songs and playlists from one Spotify account to another, right i
 - Saves other people's playlists as the original, or makes your own copy.
 - Runs entirely in the browser. There is no server, and logins are kept only in the open tab.
 
-## Who can use it
+## One-time setup
 
-Spotify limits small apps like this one to a few accounts, each added by hand. If yours isn't on the list, the page tells you, and you can use your own Client ID instead:
+Spotify wants everyone to use their own free app. The page walks you through it in about 5 minutes:
 
-1. Open the [Spotify developer dashboard](https://developer.spotify.com/dashboard) with an account that has Premium and create an app.
-2. Set the Redirect URI to `https://brickey8171.github.io/MusicMover/`.
+1. Open the [Spotify developer dashboard](https://developer.spotify.com/dashboard) with an account that has Premium.
+2. Create an app with the Redirect URI `https://brickey8171.github.io/MusicMover/`. Press Add next to it before saving.
 3. Under User Management, add the name and email of your other Spotify account.
-4. On the page, open "Use my own Client ID" and paste it in.
+4. Copy the Client ID and paste it into the page.
 
-The page never needs a client secret. Don't share yours.
+The page never needs the client secret. Don't share yours.
 
 ## What isn't copied
 
@@ -33,7 +33,7 @@ Spotify also limits how many requests an app can make. If you hit that limit, wa
 
 ## Hosting your own copy
 
-Everything is in `index.html`, with nothing to build. Put it on any https address. The built-in Client ID only works at the address above, so your copy will ask for its own.
+Everything is in `index.html`, with nothing to build. Put it on any https address. The setup shows the right Redirect URI for wherever you host it.
 
 ## Licence and credits
 
