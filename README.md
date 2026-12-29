@@ -35,7 +35,9 @@ Spotify also limits how many requests an app can make. If you hit that limit, wa
 
 Everything is in `index.html`, with nothing to build. Put it on any https address. The built-in Client ID only works at the address above, so your copy will ask for its own.
 
-## Credits
+## Licence and credits
+
+The code is under the [MIT licence](LICENSE).
 
 Fonts: [Righteous](https://fonts.google.com/specimen/Righteous) and [Figtree](https://fonts.google.com/specimen/Figtree), under the SIL Open Font License (see `licenses`).
 
