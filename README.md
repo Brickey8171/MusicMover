@@ -23,6 +23,8 @@ Spotify wants everyone to use their own free app. The page walks you through it 
 3. Under User Management, add the name and email of your other Spotify account. If the app belongs to a third account, add both of yours.
 4. Copy the Client ID and paste it into the page.
 
+When you're done, you can remove the added accounts from User Management or delete the app. The copied music stays.
+
 The page never needs the client secret. Don't share yours.
 
 ## What isn't copied
