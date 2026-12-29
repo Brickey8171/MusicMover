@@ -1,6 +1,6 @@
 {
-  "name": "MusicMover",
-  "short_name": "MusicMover",
+  "name": "Music Mover",
+  "short_name": "Music Mover",
   "description": "Copy your liked songs and playlists from one Spotify account to another.",
   "start_url": "./",
   "scope": "./",

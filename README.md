@@ -1,4 +1,4 @@
-# MusicMover
+# Music Mover
 
 Copy your liked songs and playlists from one Spotify account to another, right in your browser.
 
@@ -43,4 +43,4 @@ The code is under the [MIT licence](LICENSE).
 
 Fonts: [Righteous](https://fonts.google.com/specimen/Righteous) and [Figtree](https://fonts.google.com/specimen/Figtree), under the SIL Open Font License (see `licenses`).
 
-MusicMover is not made by or connected to Spotify.
+Music Mover is not made by or connected to Spotify.
