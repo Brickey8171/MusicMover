@@ -14,6 +14,7 @@ Copy your liked songs and playlists from one Spotify account to another, right i
 - Only ever reads the old account. Nothing is removed from it.
 - Can be stopped and started again. It adds only the songs that are still missing.
 - Saves other people's playlists as the original, or makes your own copy.
+- Available in English and German.
 - Runs entirely in the browser. There is no server, and logins are kept only in the open tab.
 
 ## One-time setup

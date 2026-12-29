@@ -88,6 +88,8 @@ button.plain:hover:not(:disabled){background:none;color:var(--cream)}
 .setup h3{font-size:1.2rem;line-height:1.3;margin:9px 0 0}
 .setup ul{margin:8px 0 0;padding-left:1.3em;display:grid;gap:4px}
 .shot{display:block;width:auto;max-width:100%;height:auto;margin-top:16px;border:2px solid #cdb9a0;border-radius:12px;background:#fff}
+html[lang=de] .en-only,html:not([lang=de]) .de-only{display:none}
+.lang{position:absolute!important;top:18px;right:0;min-height:40px;padding:6px 18px;z-index:2}
 .field{margin-top:14px;max-width:560px}.field label{font-weight:700;font-size:.95rem}
 .help{margin-top:28px;border-top:2px solid #e2cba9;padding-top:16px}.help summary{font-weight:700;cursor:pointer}
 .copyrow{display:flex;gap:8px;margin-top:5px}
@@ -140,6 +142,7 @@ button.plain:hover:not(:disabled){background:none;color:var(--cream)}
 <body>
 <main>
   <header class="hero"><div class="sun" aria-hidden="true"></div>
+  <button class="lang" id="lang"></button>
   <h1>Copy one Spotify to another</h1>
   <p class="lead">Moves copies of your liked songs and playlists across. Nothing is removed from the old account, which is only ever read. Everything happens in this browser tab.</p>
   </header>
@@ -168,7 +171,9 @@ button.plain:hover:not(:disabled){background:none;color:var(--cream)}
         <img class="shot" width="673" height="195" alt="The Add user form, with the Add user button circled" src="data:image/webp;base64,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">
         <p>It worked if the account shows up in the list below the form.</p>
         <p>The email must be exactly the one that account uses. You don't need to add the account you made the app with.</p>
-        <p><b>Made the app with someone else's account?</b> Then add both your old and your new account here.</p>
+        <p><b>Made the app with someone else's account?</b> Then add both your old and your new account here. The list then looks like this:</p>
+        <img class="shot en-only" width="511" height="170" alt="The list of added users, showing an old and a new account" src="data:image/webp;base64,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">
+        <img class="shot de-only" width="511" height="170" alt="Die Liste der hinzugefügten Konten mit einem alten und einem neuen Konto" src="data:image/webp;base64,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">
         <p>You can remove them again when the copying is done. The music stays.</p></div></li>
       <li><div><h3>Copy your Client ID to this page</h3>
         <p>Go back to the <b>Basic Information</b> tab. Press the small copy symbol next to <b>Client ID</b>.</p>
@@ -237,6 +242,180 @@ button.plain:hover:not(:disabled){background:none;color:var(--cream)}
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
+
+/* ---------- language: English is the key, DE holds the German text ---------- */
+const DE = {
+  "Copy one Spotify to another": "Kopiere ein Spotify ins andere",
+  "Moves copies of your liked songs and playlists across. Nothing is removed from the old account, which is only ever read. Everything happens in this browser tab.": "Kopiert deine Lieblingssongs und Playlists in ein anderes Konto. Aus dem alten Konto wird nichts gelöscht, es wird nur gelesen. Alles passiert in diesem Browser-Tab.",
+  "One-time setup": "Einmalige Einrichtung",
+  "Spotify wants everyone to make their own free \"app\" before a page like this can copy music. It's just a form, you don't have to program anything. It takes about 5 minutes, and you only do it once in this browser.": "Spotify verlangt, dass jeder eine eigene kostenlose „App“ anlegt, bevor so eine Seite Musik kopieren darf. Das ist nur ein Formular, du musst nichts programmieren. Es dauert etwa 5 Minuten, und du machst es in diesem Browser nur einmal.",
+  "<b>You need:<\/b> one account with Spotify Premium to make the app. It can be your old account, your new one, or someone else's, like a friend's. The other accounts can be free. You also need the email address of each account that didn't make the app.": "<b>Du brauchst:<\/b> ein Konto mit Spotify Premium, um die App anzulegen. Das kann dein altes, dein neues oder ein fremdes Konto sein, zum Beispiel von einem Freund. Die anderen Konten können kostenlos sein. Außerdem brauchst du die E-Mail-Adresse von jedem Konto, das die App nicht angelegt hat.",
+  "Open the Spotify dashboard": "Öffne das Spotify-Dashboard",
+  "Open the <a href=\"https://developer.spotify.com/dashboard\" target=\"_blank\" rel=\"noopener\">Spotify dashboard<\/a> and log in with the account that has <b>Premium<\/b>. It opens in a new tab, so you can come back here for each step. If it asks you to accept terms, accept them.": "Öffne das <a href=\"https://developer.spotify.com/dashboard\" target=\"_blank\" rel=\"noopener\">Spotify-Dashboard<\/a> und melde dich mit dem Konto an, das <b>Premium<\/b> hat. Es öffnet sich in einem neuen Tab, du kannst also für jeden Schritt hierher zurückkommen. Falls du Bedingungen akzeptieren sollst, akzeptiere sie. Das Dashboard ist auf Englisch.",
+  "Then press the purple <b>Create app<\/b> button. You don't need \"Spotify Soloist API Key\".": "Drücke dann auf den violetten Knopf <b>Create app<\/b>. „Spotify Soloist API Key“ brauchst du nicht.",
+  "Create your app": "Lege deine App an",
+  "Copy these three texts into Spotify's form:": "Kopiere diese drei Texte in das Formular von Spotify:",
+  "App name": "App name (Name)",
+  "App description": "App description (Beschreibung)",
+  "Copy": "Kopieren",
+  "Copied": "Kopiert",
+  "Then, in this order:": "Danach in dieser Reihenfolge:",
+  "Press <b>Add<\/b> next to the Redirect URI. Without this it isn't saved.": "Drücke neben der Redirect URI auf <b>Add<\/b>. Sonst wird sie nicht gespeichert.",
+  "Leave <b>Website<\/b> empty.": "Lass <b>Website<\/b> leer.",
+  "Tick the box to agree to Spotify's terms.": "Setze das Häkchen, um den Bedingungen von Spotify zuzustimmen.",
+  "Press <b>Save<\/b>.": "Drücke auf <b>Save<\/b>.",
+  "Add your other account": "Füge dein anderes Konto hinzu",
+  "You're now on your app's page. Open the <b>User Management<\/b> tab at the top.": "Du bist jetzt auf der Seite deiner App. Öffne oben den Tab <b>User Management<\/b>.",
+  "Under <b>Full name<\/b> type any name. Under <b>Email<\/b> type the <b>email of your other Spotify account<\/b>. Then press <b>Add user<\/b>.": "Gib bei <b>Full name<\/b> irgendeinen Namen ein. Gib bei <b>Email<\/b> die <b>E-Mail-Adresse deines anderen Spotify-Kontos<\/b> ein. Drücke dann auf <b>Add user<\/b>.",
+  "It worked if the account shows up in the list below the form.": "Es hat geklappt, wenn das Konto in der Liste unter dem Formular steht.",
+  "The email must be exactly the one that account uses. You don't need to add the account you made the app with.": "Es muss genau die E-Mail-Adresse sein, die das Konto benutzt. Das Konto, mit dem du die App angelegt hast, musst du nicht hinzufügen.",
+  "<b>Made the app with someone else's account?<\/b> Then add both your old and your new account here. The list then looks like this:": "<b>Hast du die App mit einem fremden Konto angelegt?<\/b> Dann füge hier dein altes und dein neues Konto hinzu. Die Liste sieht dann so aus:",
+  "You can remove them again when the copying is done. The music stays.": "Wenn das Kopieren fertig ist, kannst du sie wieder entfernen. Die Musik bleibt.",
+  "Copy your Client ID to this page": "Kopiere deine Client ID auf diese Seite",
+  "Go back to the <b>Basic Information<\/b> tab. Press the small copy symbol next to <b>Client ID<\/b>.": "Geh zurück zum Tab <b>Basic Information<\/b>. Drücke auf das kleine Kopieren-Symbol neben <b>Client ID<\/b>.",
+  "Paste it here and press <b>Save<\/b>:": "Füge sie hier ein und drücke auf <b>Speichern<\/b>:",
+  "Save": "Speichern",
+  "Paste it here": "Hier einfügen",
+  "Don't press \"View client secret\". This page doesn't need it, and you shouldn't share it with anyone.": "Drücke nicht auf „View client secret“. Diese Seite braucht es nicht, und du solltest es niemandem geben.",
+  "Something doesn't work": "Etwas klappt nicht",
+  "<b>Spotify says \"Invalid redirect URI\":<\/b> the address in your app isn't exactly the one from step 2. On your app's page, open Basic Information, go to App details, press Edit and correct it.": "<b>Spotify meldet „Invalid redirect URI“:<\/b> Die Adresse in deiner App ist nicht genau die aus Schritt 2. Öffne auf der Seite deiner App „Basic Information“, geh zu „App details“, drücke auf „Edit“ und korrigiere sie.",
+  "<b>Spotify says \"Invalid client\":<\/b> the Client ID is wrong. Copy it again and save it here.": "<b>Spotify meldet „Invalid client“:<\/b> Die Client ID ist falsch. Kopiere sie noch einmal und speichere sie hier.",
+  "<b>This page says Spotify doesn't know the account:<\/b> its email is missing or misspelled in step 3.": "<b>Diese Seite meldet, dass Spotify das Konto nicht kennt:<\/b> Die E-Mail-Adresse aus Schritt 3 fehlt oder ist falsch geschrieben.",
+  "<b>Both cassettes want the same account:<\/b> press \"Not you?\" on Spotify's login page to switch.": "<b>Beide Kassetten wollen dasselbe Konto:<\/b> Drücke auf der Anmeldeseite von Spotify auf „Nicht du?“, um zu wechseln.",
+  "All copied? You can tidy up": "Alles kopiert? Dann kannst du aufräumen",
+  "First check that everything is in your new account. If something is missing, press <b>Copy selected<\/b> again. After that, these are all optional:": "Schau zuerst nach, ob alles im neuen Konto ist. Falls etwas fehlt, drücke noch einmal auf <b>Auswahl kopieren<\/b>. Danach kannst du, wenn du willst:",
+  "<b>Remove the account you added.<\/b> On the <a href=\"https://developer.spotify.com/dashboard\" target=\"_blank\" rel=\"noopener\">Spotify dashboard<\/a>, open your app, then User Management. To copy again later, just add it back.": "<b>Das hinzugefügte Konto entfernen.<\/b> Öffne im <a href=\"https://developer.spotify.com/dashboard\" target=\"_blank\" rel=\"noopener\">Spotify-Dashboard<\/a> deine App und dann „User Management“. Wenn du später wieder kopieren willst, füge es einfach neu hinzu.",
+  "<b>Delete the app<\/b> on the dashboard if you won't use this page again. You'd have to repeat the setup to come back.": "<b>Die App löschen,<\/b> wenn du diese Seite nicht mehr brauchst. Das geht auch im Dashboard. Um sie wieder zu benutzen, müsstest du die Einrichtung wiederholen.",
+  "Your copied songs and playlists stay in the new account either way.": "Deine kopierten Songs und Playlists bleiben in jedem Fall im neuen Konto.",
+  "What to copy": "Was kopieren?",
+  "Select all": "Alle auswählen",
+  "Select none": "Keine auswählen",
+  "How to copy it": "Wie kopieren?",
+  "Order of liked songs": "Reihenfolge der Lieblingssongs",
+  "Roughly the same order (fast)": "Ungefähr gleich (schnell)",
+  "Exact order (slow, one song at a time)": "Genau gleich (langsam, Song für Song)",
+  "Exact order uses 40 times as many requests, so a big library can hit Spotify's limit.": "„Genau gleich“ braucht 40-mal so viele Anfragen. Bei vielen Songs kann das Limit von Spotify erreicht werden.",
+  "If the playlist name already exists": "Wenn es den Playlist-Namen schon gibt",
+  "Add only the missing songs to it": "Nur fehlende Songs ergänzen",
+  "Make a separate playlist": "Eigene neue Playlist anlegen",
+  "Skip it": "Überspringen",
+  "Playlists made by other people": "Playlists von anderen",
+  "Save the original, so it keeps updating": "Original speichern",
+  "Make my own copy": "Eigene Kopie anlegen",
+  "Spotify's own playlists can only be saved, not copied.": "Playlists von Spotify selbst können nur gespeichert werden, nicht kopiert.",
+  "Not copied: local files, playlist folders, custom playlist covers, the dates songs were added, and who can edit shared playlists. Spotify doesn't let apps move these, or this page leaves them out. This page is not made by Spotify.": "Nicht kopiert werden: lokale Dateien, Playlist-Ordner, eigene Playlist-Bilder, das Datum, an dem Songs hinzugefügt wurden, und wer gemeinsame Playlists bearbeiten darf. Spotify erlaubt Apps das nicht, oder diese Seite lässt es aus. Diese Seite ist nicht von Spotify.",
+  "Copy selected": "Auswahl kopieren",
+  "Stop": "Stopp",
+  "The Spotify dashboard, with the purple Create app button circled": "Das Spotify-Dashboard, der violette Knopf Create app ist eingekreist",
+  "The Create app form, with the Add button, the terms checkbox and the Save button circled": "Das Formular Create app, eingekreist sind Add, das Häkchen für die Bedingungen und Save",
+  "The app page, with the User Management tab circled": "Die Seite der App, der Tab User Management ist eingekreist",
+  "The Add user form, with the Add user button circled": "Das Formular Add user, der Knopf Add user ist eingekreist",
+  "The Basic Information tab, with the Client ID box circled": "Der Tab Basic Information, das Feld Client ID ist eingekreist",
+  "Old account": "Altes Konto",
+  "New account": "Neues Konto",
+  "old": "alte",
+  "new": "neue",
+  "song": "Song",
+  "songs": "Songs",
+  "playlist": "Playlist",
+  "playlists": "Playlists",
+  "item": "Eintrag",
+  "items": "Einträge",
+  "Do the one-time setup first. It ends with pasting your Client ID and pressing Save.": "Mach zuerst die einmalige Einrichtung. Am Ende fügst du deine Client ID ein und drückst auf Speichern.",
+  "This browser is blocking storage for the page, so login can't work. Turn off private mode or allow site data.": "Dieser Browser lässt die Seite nichts speichern, deshalb klappt die Anmeldung nicht. Schalte den privaten Modus aus oder erlaube Websitedaten.",
+  "Could not reach Spotify. Check your connection.": "Spotify ist nicht erreichbar. Prüfe deine Internetverbindung.",
+  "Spotify refused the login: ": "Spotify hat die Anmeldung abgelehnt: ",
+  "Connect both accounts first.": "Verbinde zuerst beide Konten.",
+  "The login for the {0} account expired. Connect it again, then press Copy selected to continue.": "Die Anmeldung für das {0} Konto ist abgelaufen. Verbinde es neu und drücke dann auf „Auswahl kopieren“, um weiterzumachen.",
+  "That login didn't start in this tab. Press Connect again.": "Diese Anmeldung wurde nicht in diesem Tab gestartet. Drücke noch einmal auf Verbinden.",
+  "Login cancelled. Press Connect to try again.": "Anmeldung abgebrochen. Drücke auf Verbinden, um es noch einmal zu versuchen.",
+  "Spotify returned an error: ": "Spotify meldet einen Fehler: ",
+  "Logging in": "Anmeldung läuft",
+  "You logged in with {0} again, which is already your {1} account.\nPress Connect once more and choose \"Not you?\" on the Spotify page, or log out at spotify.com first.": "Du hast dich wieder mit {0} angemeldet. Das ist schon dein {1}s Konto.\nDrücke noch einmal auf Verbinden und wähle auf der Seite von Spotify „Nicht du?“, oder melde dich zuerst auf spotify.com ab.",
+  "Spotify doesn't know this account yet. Open your app on the Spotify dashboard, go to User Management and add the email of this account (step 3 of the setup). The email has to match exactly. Then press Connect again.\n\nAlso check that the account that made the app still has Premium.\n\nSpotify said: ": "Spotify kennt dieses Konto noch nicht. Öffne deine App im Spotify-Dashboard, geh zu „User Management“ und füge die E-Mail-Adresse dieses Kontos hinzu (Schritt 3 der Einrichtung). Sie muss genau stimmen. Drücke dann noch einmal auf Verbinden.\n\nPrüfe auch, ob das Konto, mit dem die App angelegt wurde, noch Premium hat.\n\nSpotify meldet: ",
+  "Stopped.": "Gestoppt.",
+  "about {0} hours": "etwa {0} Stunden",
+  "about {0} minutes": "etwa {0} Minuten",
+  "{0} seconds": "{0} Sekunden",
+  "Spotify rejected the login for the {0} account. Connect it again.": "Spotify hat die Anmeldung für das {0} Konto abgelehnt. Verbinde es neu.",
+  "Spotify's request limit is used up.": "Das Anfrage-Limit von Spotify ist aufgebraucht.",
+  "Try again in {0}.": "Versuch es in {0} noch einmal.",
+  "Try again later, it can take up to a day.": "Versuch es später noch einmal, es kann bis zu einem Tag dauern.",
+  "What was copied so far stays. Press Copy selected again then and it carries on with the missing songs.": "Was schon kopiert ist, bleibt. Drücke dann wieder auf „Auswahl kopieren“, und es geht mit den fehlenden Songs weiter.",
+  "Spotify asked for a break,": "Spotify braucht eine Pause,",
+  "Spotify had a server error.": "Bei Spotify gab es einen Serverfehler.",
+  "Reading {0}, {1}": "Lese {0}, {1}",
+  "a song that no longer exists": "ein Song, den es nicht mehr gibt",
+  " (local file)": " (lokale Datei)",
+  " (Spotify refused it)": " (von Spotify abgelehnt)",
+  "Reading liked songs, {0} of {1}": "Lese Lieblingssongs, {0} von {1}",
+  "Liked songs": "Lieblingssongs",
+  "Checking what the new account already has, {0}": "Prüfe, was im neuen Konto schon da ist, {0}",
+  "{0}, {1} of {2}": "{0}, {1} von {2}",
+  "Copied, it has no songs that can be moved": "Kopiert, enthält keine Songs zum Übertragen",
+  "Copied {0}, {1} already there": "{0} kopiert, {1} schon da",
+  "Copied {0}": "{0} kopiert",
+  "Already complete": "Schon vollständig",
+  "The new account already owns this": "Gehört schon dem neuen Konto",
+  "Already saved": "Schon gespeichert",
+  "Saved": "Gespeichert",
+  "Skipped, the name already exists": "Übersprungen, den Namen gibt es schon",
+  "Untitled": "Ohne Titel",
+  "Spotify did not confirm the new playlist.": "Spotify hat die neue Playlist nicht bestätigt.",
+  "Select something to copy first.": "Wähle zuerst etwas aus.",
+  "Waiting": "Wartet",
+  "Checking the new account": "Prüfe das neue Konto",
+  "Copying": "Wird kopiert",
+  "Not finished: ": "Nicht fertig: ",
+  "{0} didn't finish. The list shows why. Press Copy selected to try again, songs already copied are left alone.": "Nicht fertig geworden: {0}. In der Liste steht, warum. Drücke auf „Auswahl kopieren“, um es noch einmal zu versuchen. Schon kopierte Songs werden nicht doppelt kopiert.",
+  "Done. Everything you selected is on {0}, except the songs listed under \"Songs left out\".": "Fertig. Alles, was du ausgewählt hast, ist jetzt bei {0}, außer den Songs unter „Ausgelassene Songs“.",
+  "Done. Everything you selected is on {0}.": "Fertig. Alles, was du ausgewählt hast, ist jetzt bei {0}.",
+  "Finished with problems": "Mit Problemen beendet",
+  "Finished": "Fertig",
+  "Partly copied": "Teilweise kopiert",
+  "Stopped. Press Copy selected to continue with the missing songs.": "Gestoppt. Drücke auf „Auswahl kopieren“, um mit den fehlenden Songs weiterzumachen.",
+  "Not finished": "Nicht fertig",
+  "From": "Von",
+  "To": "Nach",
+  "Copying from here": "Von hier wird kopiert",
+  "Copying to here": "Hierher wird kopiert",
+  "The account you're leaving. It is only read.": "Das Konto, das du verlässt. Es wird nur gelesen.",
+  "The account you're moving to. Choose \"Not you?\" on Spotify's page to switch.": "Das Konto, zu dem du wechselst. Wähle bei Spotify „Nicht du?“, um zu wechseln.",
+  "Disconnect": "Trennen",
+  "Connect old account": "Altes Konto verbinden",
+  "Connect new account": "Neues Konto verbinden",
+  "Connect the new account to start.": "Verbinde das neue Konto, um zu starten.",
+  " and liked songs": " und Lieblingssongs",
+  " selected": " ausgewählt",
+  "Nothing selected": "Nichts ausgewählt",
+  "Songs left out ({0})": "Ausgelassene Songs ({0})",
+  "Reading your playlists": "Lese deine Playlists",
+  "by you": "von dir",
+  "by {0}": "von {0}",
+  "someone else": "jemand anderem",
+  "Stopping": "Wird gestoppt",
+  "That isn't a Client ID. It should be 32 characters long, with only numbers and the letters a to f. Copy it again from your app's page on the Spotify dashboard.": "Das ist keine Client ID. Sie ist 32 Zeichen lang und besteht nur aus Zahlen und den Buchstaben a bis f. Kopiere sie noch einmal von der Seite deiner App im Spotify-Dashboard.",
+  "Setup finished. Now connect your old account, then your new one.": "Einrichtung fertig. Verbinde jetzt dein altes Konto, danach dein neues.",
+  "Spotify login only works from an https address. Put this file on GitHub Pages and open it there.": "Die Anmeldung bei Spotify klappt nur über eine https-Adresse. Lade diese Datei auf GitHub Pages hoch und öffne sie dort."
+};
+function savedLang() { try { return localStorage.getItem('tapetotape.lang'); } catch { return null; } }
+const LANG = savedLang() || (/^de\b/i.test(navigator.language) ? 'de' : 'en');
+const t = (text, ...values) => ((LANG === 'de' && DE[text]) || text).replace(/\{(\d)\}/g, (_, i) => values[i]);
+document.documentElement.lang = LANG;
+if (LANG === 'de') {
+  const tidy = s => s.replace(/\s+/g, ' ').trim();
+  for (const el of document.querySelectorAll('main :is(h1,h2,h3,p,li,summary,button,option,small,label), .bar button')) {
+    const whole = DE[tidy(el.innerHTML)];
+    if (whole) { el.innerHTML = whole; continue; }
+    for (const n of el.childNodes) if (n.nodeType === 3 && DE[tidy(n.nodeValue)]) n.nodeValue = DE[tidy(n.nodeValue)];
+  }
+  for (const a of ['alt', 'placeholder', 'aria-label'])
+    for (const el of document.querySelectorAll('main [' + a + ']')) if (DE[el.getAttribute(a)]) el.setAttribute(a, DE[el.getAttribute(a)]);
+}
+$('lang').textContent = LANG === 'de' ? 'English' : 'Deutsch';
+$('lang').lang = LANG === 'de' ? 'en' : 'de';
+$('lang').onclick = () => { try { localStorage.setItem('tapetotape.lang', LANG === 'de' ? 'en' : 'de'); } catch {} location.reload(); };
+
 const API = 'https://api.spotify.com/v1';
 const AUTH = 'https://accounts.spotify.com';
 const READ = 'user-library-read playlist-read-private playlist-read-collaborative';
@@ -244,7 +423,7 @@ const SCOPES = { a: READ, b: READ + ' user-library-modify playlist-modify-public
 const REDIRECT = location.origin + location.pathname.replace(/index\.html$/i, '');
 const COPYABLE = /^spotify:(track|episode):[A-Za-z0-9]+$/;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const plural = (n, w) => n.toLocaleString() + ' ' + w + (n === 1 ? '' : 's');
+const plural = (n, w) => n.toLocaleString() + ' ' + t(w + (n === 1 ? '' : 's'));
 
 /* ---------- storage: logins live in this tab only, Client ID and copy history stay ---------- */
 const box = store => ({
@@ -269,10 +448,10 @@ const random = n => b64url(crypto.getRandomValues(new Uint8Array(n)));
 
 async function login(slot) {
   const clientId = disk.get('clientId');
-  if (!clientId) { $('setup').open = true; $('clientId').focus(); return show('Do the one-time setup first. It ends with pasting your Client ID and pressing Save.'); }
+  if (!clientId) { $('setup').open = true; $('clientId').focus(); return show(t('Do the one-time setup first. It ends with pasting your Client ID and pressing Save.')); }
   const verifier = random(64), state = slot + random(16);
   tab.set('login', { verifier, state });
-  if (!tab.get('login')) return show('This browser is blocking storage for the page, so login can\'t work. Turn off private mode or allow site data.');
+  if (!tab.get('login')) return show(t('This browser is blocking storage for the page, so login can\'t work. Turn off private mode or allow site data.'));
   const challenge = b64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))));
   location.assign(AUTH + '/authorize?' + new URLSearchParams({
     client_id: clientId, response_type: 'code', redirect_uri: REDIRECT, scope: SCOPES[slot],
@@ -284,9 +463,9 @@ async function tokenRequest(params) {
   let res;
   try {
     res = await fetch(AUTH + '/api/token', { method: 'POST', body: new URLSearchParams({ client_id: disk.get('clientId') || '', ...params }) });
-  } catch { throw new ApiError('Could not reach Spotify. Check your connection.', 'network'); }
+  } catch { throw new ApiError(t('Could not reach Spotify. Check your connection.'), 'network'); }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ApiError('Spotify refused the login: ' + (data.error_description || data.error || res.status), res.status >= 500 ? 'network' : 'login');
+  if (!res.ok) throw new ApiError(t('Spotify refused the login: ') + (data.error_description || data.error || res.status), res.status >= 500 ? 'network' : 'login');
   return data;
 }
 function keepToken(slot, data) {
@@ -295,13 +474,13 @@ function keepToken(slot, data) {
 }
 async function token(slot, force) {
   const acc = accounts[slot];
-  if (!acc) throw new ApiError('Connect both accounts first.', 'login');
+  if (!acc) throw new ApiError(t('Connect both accounts first.'), 'login');
   if (force || Date.now() > acc.expires - 60000) {
     try { keepToken(slot, await tokenRequest({ grant_type: 'refresh_token', refresh_token: acc.refresh })); }
     catch (e) {
       if (e.kind !== 'login') throw e;
       disconnect(slot);
-      throw new ApiError('The login for the ' + side(slot) + ' account expired. Connect it again, then press Copy selected to continue.', 'login');
+      throw new ApiError(t('The login for the {0} account expired. Connect it again, then press Copy selected to continue.', t(side(slot))), 'login');
     }
   }
   return accounts[slot].access;
@@ -315,17 +494,17 @@ async function finishLogin() {
   const pending = tab.get('login');
   tab.set('login', null);
   history.replaceState(null, '', location.pathname);
-  if (!pending || q.get('state') !== pending.state) return show('That login didn\'t start in this tab. Press Connect again.');
-  if (q.has('error')) return show(q.get('error') === 'access_denied' ? 'Login cancelled. Press Connect to try again.' : 'Spotify returned an error: ' + q.get('error'));
+  if (!pending || q.get('state') !== pending.state) return show(t('That login didn\'t start in this tab. Press Connect again.'));
+  if (q.has('error')) return show(q.get('error') === 'access_denied' ? t('Login cancelled. Press Connect to try again.') : t('Spotify returned an error: ') + q.get('error'));
   const slot = pending.state[0], other = slot === 'a' ? 'b' : 'a';
   try {
-    status('Logging in');
+    status(t('Logging in'));
     accounts[slot] = null;
     keepToken(slot, await tokenRequest({ grant_type: 'authorization_code', code: q.get('code'), redirect_uri: REDIRECT, code_verifier: pending.verifier }));
     const me = await api(slot, 'GET', '/me');
     if (accounts[other]?.id === me.id) {
       disconnect(slot);
-      return show('You logged in with ' + (me.display_name || me.id) + ' again, which is already your ' + side(other) + ' account.\nPress Connect once more and choose "Not you?" on the Spotify page, or log out at spotify.com first.');
+      return show(t('You logged in with {0} again, which is already your {1} account.\nPress Connect once more and choose "Not you?" on the Spotify page, or log out at spotify.com first.', me.display_name || me.id, t(side(other))));
     }
     accounts[slot].id = me.id;
     accounts[slot].name = me.display_name || me.id;
@@ -333,7 +512,7 @@ async function finishLogin() {
   } catch (e) {
     disconnect(slot);
     show(e.status === 403
-      ? 'Spotify doesn\'t know this account yet. Open your app on the Spotify dashboard, go to User Management and add the email of this account (step 3 of the setup). The email has to match exactly. Then press Connect again.\n\nAlso check that the account that made the app still has Premium.\n\nSpotify said: ' + e.message
+      ? t('Spotify doesn\'t know this account yet. Open your app on the Spotify dashboard, go to User Management and add the email of this account (step 3 of the setup). The email has to match exactly. Then press Connect again.\n\nAlso check that the account that made the app still has Premium.\n\nSpotify said: ') + e.message
       : e.message);
   }
 }
@@ -342,44 +521,44 @@ async function finishLogin() {
 async function pause(ms, why) {
   const end = Date.now() + ms;
   while (Date.now() < end) {
-    if (stopping) throw new ApiError('Stopped.', 'stop');
+    if (stopping) throw new ApiError(t('Stopped.'), 'stop');
     if (why) status(why + ' ' + Math.ceil((end - Date.now()) / 1000) + ' s');
     await sleep(Math.min(500, Math.max(0, end - Date.now())));
   }
 }
-function waitText(s) { return s >= 5400 ? 'about ' + Math.round(s / 3600) + ' hours' : s >= 90 ? 'about ' + Math.round(s / 60) + ' minutes' : s + ' seconds'; }
+function waitText(s) { return s >= 5400 ? t('about {0} hours', Math.round(s / 3600)) : s >= 90 ? t('about {0} minutes', Math.round(s / 60)) : t('{0} seconds', s); }
 
 async function api(slot, method, path, body) {
   let refreshed = false, tries = 0;
   for (;;) {
-    if (stopping) throw new ApiError('Stopped.', 'stop');
+    if (stopping) throw new ApiError(t('Stopped.'), 'stop');
     const access = await token(slot);
     let res;
     try {
       res = await fetch(API + path, { method, headers: { Authorization: 'Bearer ' + access, ...(body && { 'Content-Type': 'application/json' }) }, body: body && JSON.stringify(body) });
     } catch { res = null; }
 
-    if (res?.ok) { const t = await res.text(); try { return t ? JSON.parse(t) : null; } catch { return null; } }
+    if (res?.ok) { const text = await res.text(); try { return text ? JSON.parse(text) : null; } catch { return null; } }
 
     const raw = res ? await res.text().catch(() => '') : '';
     let err = {}; try { err = JSON.parse(raw).error || {}; } catch {}
     const said = err.message || raw.slice(0, 300) || 'error ' + res?.status;
 
     if (res?.status === 401 && !refreshed) { refreshed = true; await token(slot, true); continue; }
-    if (res?.status === 401) throw new ApiError('Spotify rejected the login for the ' + side(slot) + ' account. Connect it again.', 'login', 401);
+    if (res?.status === 401) throw new ApiError(t('Spotify rejected the login for the {0} account. Connect it again.', t(side(slot))), 'login', 401);
 
     if (res?.status === 429) {
       const after = parseInt(res.headers.get('Retry-After'), 10) || 0;
       if (err.reason === 'QUOTA_EXCEEDED' || after > 120 || tries >= 6)
-        throw new ApiError('Spotify\'s request limit is used up. ' + (after ? 'Try again in ' + waitText(after) + '.' : 'Try again later, it can take up to a day.') + ' What was copied so far stays. Press Copy selected again then and it carries on with the missing songs.', 'quota', 429);
+        throw new ApiError(t('Spotify\'s request limit is used up.') + ' ' + (after ? t('Try again in {0}.', waitText(after)) : t('Try again later, it can take up to a day.')) + ' ' + t('What was copied so far stays. Press Copy selected again then and it carries on with the missing songs.'), 'quota', 429);
       tries++;
-      await pause((after ? after + 1 : 2 ** tries) * 1000, 'Spotify asked for a break,');
+      await pause((after ? after + 1 : 2 ** tries) * 1000, t('Spotify asked for a break,'));
       continue;
     }
     if (!res || res.status >= 500) {
       // Repeating a POST blindly could add songs twice, so the caller checks first.
       if (method !== 'POST' && tries < 4) { tries++; await pause(1000 * 2 ** tries); continue; }
-      throw new ApiError(res ? 'Spotify had a server error.' : 'Could not reach Spotify. Check your connection.', 'network', res?.status);
+      throw new ApiError(res ? t('Spotify had a server error.') : t('Could not reach Spotify. Check your connection.'), 'network', res?.status);
     }
     throw new ApiError(said, 'api', res.status);
   }
@@ -396,7 +575,7 @@ async function pages(slot, path, size, onPage) {
 }
 // Spotify renamed "track" to "item" in 2026. Accept either.
 const content = row => row?.item && typeof row.item === 'object' ? row.item : row?.track && typeof row.track === 'object' ? row.track : null;
-const readPlaylist = (slot, id, label) => pages(slot, '/playlists/' + encodeURIComponent(id) + '/items', 100, label && (n => status('Reading ' + label + ', ' + plural(n, 'song'))));
+const readPlaylist = (slot, id, label) => pages(slot, '/playlists/' + encodeURIComponent(id) + '/items', 100, label && (n => status(t('Reading {0}, {1}', label, plural(n, 'song')))));
 
 /* ---------- copying ---------- */
 let prog = { done: 0, total: 1 }, skipped = [];
@@ -404,9 +583,9 @@ let prog = { done: 0, total: 1 }, skipped = [];
 function usable(rows, where) {
   const uris = [];
   for (const row of rows) {
-    const t = content(row);
-    if (t && COPYABLE.test(t.uri || '')) uris.push(t.uri);
-    else skipped.push(where + ': ' + (t?.name || 'a song that no longer exists') + (row?.is_local || t?.is_local ? ' (local file)' : ''));
+    const song = content(row);
+    if (song && COPYABLE.test(song.uri || '')) uris.push(song.uri);
+    else skipped.push(where + ': ' + (song?.name || t('a song that no longer exists')) + (row?.is_local || song?.is_local ? t(' (local file)') : ''));
   }
   return uris;
 }
@@ -421,7 +600,7 @@ async function sendBatch(uris, send, onDone, where, rejected) {
   try { await send(uris); onDone(uris.length); }
   catch (e) {
     if (e.status !== 400) throw e;
-    if (uris.length === 1) { rejected.add(uris[0]); skipped.push(where + ': https://open.spotify.com/' + uris[0].split(':').slice(1).join('/') + ' (Spotify refused it)'); onDone(0); return; }
+    if (uris.length === 1) { rejected.add(uris[0]); skipped.push(where + ': https://open.spotify.com/' + uris[0].split(':').slice(1).join('/') + t(' (Spotify refused it)')); onDone(0); return; }
     const mid = uris.length >> 1;
     await sendBatch(uris.slice(0, mid), send, onDone, where, rejected);
     await sendBatch(uris.slice(mid), send, onDone, where, rejected);
@@ -430,24 +609,24 @@ async function sendBatch(uris, send, onDone, where, rejected) {
 
 async function copyLiked(row) {
   const base = prog.done;
-  const rows = await pages('a', '/me/tracks', 50, (n, t) => status('Reading liked songs, ' + n.toLocaleString() + ' of ' + (t || n).toLocaleString()));
-  const want = usable(rows, 'Liked songs');
-  const have = new Set((await pages('b', '/me/tracks', 50, n => status('Checking what the new account already has, ' + plural(n, 'song')))).map(r => content(r)?.uri));
+  const rows = await pages('a', '/me/tracks', 50, (n, total) => status(t('Reading liked songs, {0} of {1}', n.toLocaleString(), (total || n).toLocaleString())));
+  const want = usable(rows, t('Liked songs'));
+  const have = new Set((await pages('b', '/me/tracks', 50, n => status(t('Checking what the new account already has, {0}', plural(n, 'song'))))).map(r => content(r)?.uri));
   // The list arrives newest first. Saving oldest first keeps the newest on top.
   const todo = want.filter(u => !have.has(u)).reverse();
   const exact = $('optOrder').value === 'exact', size = exact ? 1 : 40;
   let added = 0; const rejected = new Set();
   progress(base + want.length - todo.length);
   for (let i = 0; i < todo.length; i += size) {
-    status('Liked songs, ' + added.toLocaleString() + ' of ' + todo.length.toLocaleString());
+    status(t('{0}, {1} of {2}', t('Liked songs'), added.toLocaleString(), todo.length.toLocaleString()));
     await sendBatch(todo.slice(i, i + size),
       b => api('b', 'PUT', '/me/library?uris=' + encodeURIComponent(b.join(','))),
-      n => { added += n; progress(base + want.length - todo.length + added); }, 'Liked songs', rejected);
+      n => { added += n; progress(base + want.length - todo.length + added); }, t('Liked songs'), rejected);
     await pause(exact ? 1100 : 150);
   }
   mark(row, done(added, want.length - todo.length), 'good');
 }
-const done = (added, had) => !added && !had ? 'Copied, it has no songs that can be moved' : added ? 'Copied ' + plural(added, 'song') + (had ? ', ' + had.toLocaleString() + ' already there' : '') : 'Already complete';
+const done = (added, had) => !added && !had ? t('Copied, it has no songs that can be moved') : added ? had ? t('Copied {0}, {1} already there', plural(added, 'song'), had.toLocaleString()) : t('Copied {0}', plural(added, 'song')) : t('Already complete');
 
 const decode = s => new DOMParser().parseFromString(s || '', 'text/html').documentElement.textContent.replace(/\s+/g, ' ').trim();
 
@@ -455,10 +634,10 @@ async function copyPlaylist(row, ctx) {
   const p = row.playlist, base = prog.done;
   const mine = p.owner?.id === accounts.a.id;
   if (!mine && (p.owner?.id === 'spotify' || $('optOther').value === 'follow')) {
-    if (p.owner?.id === accounts.b.id) return mark(row, 'The new account already owns this', 'good');
-    if (ctx.dest.some(d => d.id === p.id)) return mark(row, 'Already saved', 'good');
+    if (p.owner?.id === accounts.b.id) return mark(row, t('The new account already owns this'), 'good');
+    if (ctx.dest.some(d => d.id === p.id)) return mark(row, t('Already saved'), 'good');
     await api('b', 'PUT', '/me/library?uris=' + encodeURIComponent('spotify:playlist:' + p.id));
-    return mark(row, 'Saved', 'good');
+    return mark(row, t('Saved'), 'good');
   }
 
   // Continue an earlier copy first, then look for one with the same name.
@@ -466,7 +645,7 @@ async function copyPlaylist(row, ctx) {
   if (!target && $('optSame').value !== 'new') {
     const claimed = new Set(Object.values(ctx.history));
     target = ctx.dest.find(d => d.name === p.name && d.owner?.id === accounts.b.id && !ctx.used.has(d.id) && !claimed.has(d.id));
-    if (target && $('optSame').value === 'skip') { ctx.used.add(target.id); return mark(row, 'Skipped, the name already exists', 'good'); }
+    if (target && $('optSame').value === 'skip') { ctx.used.add(target.id); return mark(row, t('Skipped, the name already exists'), 'good'); }
   }
 
   const want = usable(await readPlaylist('a', p.id, p.name), p.name);
@@ -475,8 +654,8 @@ async function copyPlaylist(row, ctx) {
   if (target) have = uris(await readPlaylist('b', target.id));
   else {
     const description = decode(p.description).slice(0, 300);
-    target = await api('b', 'POST', '/me/playlists', { name: p.name || 'Untitled', public: p.public === true, ...(description && { description }) });
-    if (!target?.id) throw new ApiError('Spotify did not confirm the new playlist.', 'network');
+    target = await api('b', 'POST', '/me/playlists', { name: p.name || t('Untitled'), public: p.public === true, ...(description && { description }) });
+    if (!target?.id) throw new ApiError(t('Spotify did not confirm the new playlist.'), 'network');
     ctx.history[p.id] = target.id;
     disk.set(ctx.historyKey, ctx.history);
   }
@@ -489,7 +668,7 @@ async function copyPlaylist(row, ctx) {
     progress(base + sent);
     try {
       for (let i = 0; i < todo.length; i += 100) {
-        status(p.name + ', ' + sent.toLocaleString() + ' of ' + want.length.toLocaleString());
+        status(t('{0}, {1} of {2}', p.name, sent.toLocaleString(), want.length.toLocaleString()));
         await sendBatch(todo.slice(i, i + 100),
           b => api('b', 'POST', '/playlists/' + encodeURIComponent(target.id) + '/items', { uris: b }),
           n => { sent += n; progress(base + sent); }, p.name, rejected);
@@ -507,39 +686,39 @@ async function copyPlaylist(row, ctx) {
 
 async function run() {
   const chosen = items.filter(r => r.check.checked);
-  if (!chosen.length) return status('Select something to copy first.');
+  if (!chosen.length) return status(t('Select something to copy first.'));
   if (!accounts.a || !accounts.b) return;
   running = true; stopping = false; skipped = []; show(); $('after').hidden = true;
-  chosen.forEach(r => mark(r, 'Waiting'));
+  chosen.forEach(r => mark(r, t('Waiting')));
   prog = { done: 0, total: chosen.reduce((n, r) => n + r.count + 1, 0) };
   progress(0); render();
   let lock = null, failed = 0, current = null;
   try { lock = await navigator.wakeLock?.request('screen'); } catch {}
   try {
-    status('Checking the new account');
+    status(t('Checking the new account'));
     const historyKey = 'copied.' + accounts.a.id + '.' + accounts.b.id;
     const ctx = { dest: (await pages('b', '/me/playlists', 50)).filter(Boolean), used: new Set(), historyKey, history: disk.get(historyKey) || {} };
     let base = 0;
     // Bottom to top, so new playlists end up in the same order.
     const order = [...chosen.filter(r => !r.playlist), ...chosen.filter(r => r.playlist).reverse()];
     for (current of order) {
-      prog.done = base; mark(current, 'Copying');
+      prog.done = base; mark(current, t('Copying'));
       try { current.playlist ? await copyPlaylist(current, ctx) : await copyLiked(current); }
       catch (e) {
         if (FATAL.includes(e.kind)) throw e;
-        failed++; mark(current, 'Not finished: ' + e.message, 'bad');
+        failed++; mark(current, t('Not finished: ') + e.message, 'bad');
       }
       base += current.count + 1; progress(base);
     }
     progress(prog.total);
-    if (failed) show(plural(failed, 'item') + ' didn\'t finish. The list shows why. Press Copy selected to try again, songs already copied are left alone.');
-    else show('Done. Everything you selected is on ' + accounts.b.name + (skipped.length ? ', except the songs listed under "Songs left out".' : '.'), true);
+    if (failed) show(t('{0} didn\'t finish. The list shows why. Press Copy selected to try again, songs already copied are left alone.', plural(failed, 'item')));
+    else show(t(skipped.length ? 'Done. Everything you selected is on {0}, except the songs listed under "Songs left out".' : 'Done. Everything you selected is on {0}.', accounts.b.name), true);
     $('after').hidden = failed > 0;
-    status(failed ? 'Finished with problems' : 'Finished');
+    status(failed ? t('Finished with problems') : t('Finished'));
   } catch (e) {
-    chosen.forEach(r => { if (r.state === 'Waiting' || r.state === 'Copying') mark(r, r.state === 'Copying' ? 'Partly copied' : ''); });
-    show(e.kind === 'stop' ? 'Stopped. Press Copy selected to continue with the missing songs.' : e.message);
-    status('Not finished');
+    chosen.forEach(r => { if (r.state === t('Waiting') || r.state === t('Copying')) mark(r, r.state === t('Copying') ? t('Partly copied') : ''); });
+    show(e.kind === 'stop' ? t('Stopped. Press Copy selected to continue with the missing songs.') : e.message);
+    status(t('Not finished'));
   } finally {
     running = false; stopping = false;
     lock?.release?.().catch(() => {});
@@ -554,7 +733,7 @@ function mark(row, text, cls) { row.state = text; row.note.textContent = text; r
 function progress(n) { prog.done = Math.min(n, prog.total); reels(prog.done / prog.total); }
 
 function tape(slot) {
-  const name = accounts[slot]?.name || (slot === 'a' ? 'Old account' : 'New account');
+  const name = accounts[slot]?.name || (slot === 'a' ? t('Old account') : t('New account'));
   const [shell, dark, paper, stripes] = slot === 'a'
     ? ['#f3dfc0', '#d9bd94', '#fffaf0', ['#ffb52e', '#ff8a3a', '#ff6b4a']]
     : ['#8a4bf0', '#6a30c9', '#fff1f6', ['#ff6b4a', '#e8387f', '#b02a9b']];
@@ -590,27 +769,27 @@ function render() {
     tape(slot);
     deck.classList.toggle('empty', !acc);
     const title = document.createElement('b');
-    title.textContent = acc ? acc.name : slot === 'a' ? 'From' : 'To';
-    deck.querySelector('p').replaceChildren(title, acc ? (slot === 'a' ? 'Copying from here' : 'Copying to here')
-      : slot === 'a' ? 'The account you\'re leaving. It is only read.' : 'The account you\'re moving to. Choose "Not you?" on Spotify\'s page to switch.');
+    title.textContent = acc ? acc.name : slot === 'a' ? t('From') : t('To');
+    deck.querySelector('p').replaceChildren(title, acc ? (slot === 'a' ? t('Copying from here') : t('Copying to here'))
+      : slot === 'a' ? t('The account you\'re leaving. It is only read.') : t('The account you\'re moving to. Choose "Not you?" on Spotify\'s page to switch.'));
     const b = deck.querySelector('button');
-    b.textContent = acc ? 'Disconnect' : slot === 'a' ? 'Connect old account' : 'Connect new account';
+    b.textContent = acc ? t('Disconnect') : slot === 'a' ? t('Connect old account') : t('Connect new account');
     b.disabled = running;
     b.onclick = () => { if (!acc) return login(slot); disconnect(slot); show(); $('after').hidden = true; renderRows(); render(); };
   }
   reels(prog.done / prog.total);
   $('decks').classList.toggle('running', running);
   $('library').hidden = !items.length;
-  document.querySelectorAll('#library input, #library select, #all, #none, #saveId').forEach(e => e.disabled = running);
+  document.querySelectorAll('#library input, #library select, #all, #none, #saveId, #lang').forEach(e => e.disabled = running);
   $('bar').hidden = !items.length;
-  $('go').textContent = running ? 'Stop' : 'Copy selected';
+  $('go').textContent = running ? t('Stop') : t('Copy selected');
   $('go').disabled = !running && !accounts.b;
-  if (!running && !accounts.b) status('Connect the new account to start.');
+  if (!running && !accounts.b) status(t('Connect the new account to start.'));
 }
 function summary() {
   if (running || !accounts.b) return;
   const c = items.filter(r => r.check.checked);
-  status(c.length ? plural(c.filter(r => r.playlist).length, 'playlist') + (c.some(r => !r.playlist) ? ' and liked songs' : '') + ' selected' : 'Nothing selected');
+  status(c.length ? plural(c.filter(r => r.playlist).length, 'playlist') + (c.some(r => !r.playlist) ? t(' and liked songs') : '') + t(' selected') : t('Nothing selected'));
 }
 function addRow(data, title, sub, checked, image) {
   const li = document.createElement('li'), label = document.createElement('label'), check = document.createElement('input');
@@ -633,42 +812,42 @@ function addRow(data, title, sub, checked, image) {
 function renderRows() { $('rows').replaceChildren(...items.map(r => r.li)); }
 function renderSkipped() {
   $('skipped').hidden = !skipped.length;
-  $('skipped').querySelector('summary').textContent = 'Songs left out (' + skipped.length.toLocaleString() + ')';
+  $('skipped').querySelector('summary').textContent = t('Songs left out ({0})', skipped.length.toLocaleString());
   $('skipped').querySelector('ul').replaceChildren(...skipped.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
 }
 
 async function loadOld() {
   if (!accounts.a) return;
   $('bar').hidden = false; $('go').disabled = true;
-  status('Reading your playlists');
+  status(t('Reading your playlists'));
   try {
     const liked = await api('a', 'GET', '/me/tracks?limit=1');
-    const lists = (await pages('a', '/me/playlists', 50, n => status('Reading your playlists, ' + n))).filter(Boolean);
+    const lists = (await pages('a', '/me/playlists', 50, n => status(t('Reading your playlists') + ', ' + n))).filter(Boolean);
     items = [];
-    addRow({ count: liked.total || 0 }, 'Liked songs', plural(liked.total || 0, 'song'), true);
+    addRow({ count: liked.total || 0 }, t('Liked songs'), plural(liked.total || 0, 'song'), true);
     for (const p of lists) {
       const count = p.items?.total ?? p.tracks?.total;
       const mine = p.owner?.id === accounts.a.id;
-      const by = mine ? 'by you' : 'by ' + (p.owner?.display_name || p.owner?.id || 'someone else');
-      addRow({ playlist: p, count: count || 0 }, p.name || 'Untitled', (count == null ? 'Playlist ' : plural(count, 'song') + ' ') + by, p.owner?.id !== 'spotify', (p.images?.[1] || p.images?.[0])?.url);
+      const by = mine ? t('by you') : t('by {0}', p.owner?.display_name || p.owner?.id || t('someone else'));
+      addRow({ playlist: p, count: count || 0 }, p.name || t('Untitled'), (count == null ? 'Playlist ' : plural(count, 'song') + ' ') + by, p.owner?.id !== 'spotify', (p.images?.[1] || p.images?.[0])?.url);
     }
     renderRows();
   } catch (e) { show(e.message); }
 }
 
-$('go').onclick = () => { if (running) { stopping = true; status('Stopping'); } else run(); };
+$('go').onclick = () => { if (running) { stopping = true; status(t('Stopping')); } else run(); };
 $('all').onclick = () => { items.forEach(r => r.check.checked = true); summary(); };
 $('none').onclick = () => { items.forEach(r => r.check.checked = false); summary(); };
 document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
   const field = $(b.dataset.copy);
   field.select();
-  try { await navigator.clipboard.writeText(field.value); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); } catch {}
+  try { await navigator.clipboard.writeText(field.value); b.textContent = t('Copied'); setTimeout(() => b.textContent = t('Copy'), 1500); } catch {}
 });
 $('saveId').onclick = () => {
   const id = $('clientId').value.trim();
-  if (!/^[0-9a-f]{32}$/i.test(id)) return show('That isn\'t a Client ID. It should be 32 characters long, with only numbers and the letters a to f. Copy it again from your app\'s page on the Spotify dashboard.');
+  if (!/^[0-9a-f]{32}$/i.test(id)) return show(t('That isn\'t a Client ID. It should be 32 characters long, with only numbers and the letters a to f. Copy it again from your app\'s page on the Spotify dashboard.'));
   if (id !== disk.get('clientId')) { disconnect('a'); disconnect('b'); renderRows(); }
-  disk.set('clientId', id); $('setup').open = false; show('Setup finished. Now connect your old account, then your new one.', true); render();
+  disk.set('clientId', id); $('setup').open = false; show(t('Setup finished. Now connect your old account, then your new one.'), true); render();
 };
 addEventListener('beforeunload', e => { if (running) e.preventDefault(); });
 
@@ -678,7 +857,7 @@ addEventListener('beforeunload', e => { if (running) e.preventDefault(); });
   $('setup').open = !disk.get('clientId');
   render();
   if (!crypto.subtle || !(location.protocol === 'https:' || location.hostname === '127.0.0.1'))
-    show('Spotify login only works from an https address. Put this file on GitHub Pages and open it there.');
+    show(t('Spotify login only works from an https address. Put this file on GitHub Pages and open it there.'));
   await finishLogin();
   render();
   await loadOld();
